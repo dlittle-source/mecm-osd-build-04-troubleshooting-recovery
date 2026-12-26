@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project demonstrates enterprise-level Windows 11 Operating System Deployment (OSD) troubleshooting and recovery using Microsoft Endpoint Configuration Manager (MECM).
+This project demonstrates enterprise-level Windows 11 Operating System Deployment (OSD) troubleshooting and recovery using Microsoft Configuration Manager (MECM/SCCM).
 
 The objective was to intentionally introduce a task sequence failure, investigate the incident using CMTrace and SMSTS.log, identify the root cause, implement corrective action, and successfully recover the affected workstation.
 
@@ -23,7 +23,7 @@ This project builds upon Golden Image Build #03 – Government Standard, preserv
 | Operating System | Windows 11 |
 | Deployment Platform | Microsoft Configuration Manager |
 | Directory Services | Active Directory Domain Services |
-| Domain | corp.example.com |
+| Lab Domain | corp.example.com |
 | Management Point | WIN-CM01 |
 | Test Workstation | WIN-OSD02 |
 | Device Collection | Corporate – OSD Pilot |
@@ -51,7 +51,7 @@ Golden Image Build #03 was duplicated to create a dedicated troubleshooting and 
 
 **Task Sequence Name:**
 
-Windows 11 – Golden Image Build 04 – OSD Recovery
+Windows 11 - Golden Image Build 04 - OSD Recovery
 
 The initial deployment was successfully executed against WIN-OSD02.
 
@@ -68,7 +68,7 @@ A Hyper-V checkpoint was created following successful baseline validation.
 
 **Checkpoint Name:**
 
-WIN-OSD02 – Build 04 – Pre-Failure Baseline
+WIN-OSD02 - Build 04 - Pre-Failure Baseline
 
 ---
 
@@ -89,11 +89,17 @@ A Run Command Line step was introduced into the Build #04 task sequence.
 - Continue on error: Disabled.
 - Parent group: Setup Operating System.
 
-The intentional failure step was positioned before application deployment to demonstrate how a failed action can prevent subsequent task sequence operations.
+The intentional failure step was positioned after corporate branding and before application deployment to demonstrate how a failed action can prevent subsequent task sequence operations.
 
 The modified task sequence was deployed to WIN-OSD02 on December 24, 2026.
 
 The deployment failed as expected.
+
+### Controlled Failure Evidence
+
+![OSD Task Sequence Failure](screenshots/05-OSD-Task-Sequence-Failure.webp)
+
+*Figure 1 — Controlled OSD task sequence failure on WIN-OSD02.*
 
 ---
 
@@ -117,15 +123,15 @@ The original failure log was preserved before implementing corrective action.
 
 | Error Code | Description |
 |---|---|
-| 0x00000001 | Intentional command returned exit code 1 |
-| 0x80004004 | Task sequence group execution aborted |
-| 0x80004005 | Final task sequence failure |
+| `0x00000001` | Intentional command returned exit code 1 |
+| `0x80004004` | Task sequence group execution aborted |
+| `0x80004005` | Final task sequence failure |
 
 ### Root Cause
 
 The Run Command Line step returned an exit code of 1, which was not included in the configured success codes.
 
-Because Continue on error was disabled, the task sequence terminated and prevented subsequent application deployment operations.
+Because Continue on error was disabled, the task sequence terminated and prevented subsequent application deployment operations from being reached.
 
 The failure was isolated to the intentionally introduced task sequence action rather than an operating system installation failure.
 
@@ -136,6 +142,16 @@ The following task sequence environment variables confirmed the failed action:
 - `_SMSTSLastActionName=Simulate OSD Failure`
 - `_SMSTSLastActionRetCode=1`
 - `_SMSTSLastActionSucceeded=false`
+
+![SMSTS Failure Evidence](screenshots/06-OSD-SMSTS-Failure-Evidence.webp)
+
+*Figure 2 — SMSTS.log entries documenting the task sequence failure.*
+
+![Root Cause Investigation](screenshots/07-OSD-Root-Cause-Investigation.webp)
+
+*Figure 3 — CMTrace investigation identifying the failed action and associated return codes.*
+
+**Supporting log:** [Sanitized OSD Failure Log](logs/Build04-OSD-Failure-smsts-sanitized.log)
 
 ---
 
@@ -161,18 +177,30 @@ The corrected task sequence was successfully executed on December 25, 2026.
 
 The recovery SMSTS.log confirmed:
 
+- Successful completion of the Setup Operating System group.
 - Successful Corporate Applications installation.
+- Finance Applications group skipped because it was disabled.
+- IT Applications group skipped because its deployment condition evaluated to false.
+- Successful completion of the Application Deployment group.
 - Successful task sequence completion.
 - Operational CCMExec service.
 - Successful Management Point connectivity.
 - Successful exit from client provisioning mode.
 - Successful log finalization.
 
+The application group skips were not task sequence failures. Cleanup-related errors were also recorded, but they did not prevent the deployment from reporting a successful final result. Individual skipped application installations were not demonstrated by this run.
+
 **Final Task Sequence Result:**
 
 `Task sequence completed 0x00000000`
 
 **Completion Time:** 4:45:47 PM
+
+![OSD Recovery Success](screenshots/08-OSD-Recovery-Success.webp)
+
+*Figure 4 — Recovered Windows 11 workstation and SMSTS.log evidence following the successful deployment.*
+
+**Supporting log:** [Sanitized OSD Recovery Log](logs/Build04-OSD-Recovery-smsts-sanitized.log)
 
 ### Failure and Recovery Comparison
 
@@ -182,7 +210,10 @@ The recovery SMSTS.log confirmed:
 | Task Sequence Status | Failed | Successful |
 | Intentional Failure Step | Present | Removed |
 | Corporate Applications | Not reached | Successful |
-| Final Return Code | 0x80004005 | 0x00000000 |
+| Finance Applications | Not reached | Skipped – disabled |
+| IT Applications | Not reached | Skipped – condition evaluated false |
+| Application Deployment Group | Not reached | Successful |
+| Final Return Code | `0x80004005` | `0x00000000` |
 | Recovery Required | Yes | Resolved |
 
 ---
@@ -196,14 +227,15 @@ The recovery SMSTS.log confirmed:
 | Organizational Unit Placement | Passed |
 | MECM Client Functionality | Passed |
 | Corporate Applications | Passed |
-| IT Applications | Passed |
+| Finance Applications | Skipped – group disabled |
+| IT Applications | Skipped – deployment condition evaluated false |
 | Group Policy Application | Passed |
 | Security Configuration | Passed |
 | Configuration Compliance | Passed |
 | Corporate Desktop Branding | Passed |
 | Task Sequence Completion | Passed |
 
-Final workstation validation was completed successfully.
+Final workstation validation was completed successfully for the intended pilot deployment. The application group results reflect the actual task sequence execution recorded in SMSTS.log.
 
 **Incident Status: Resolved**
 
@@ -212,6 +244,19 @@ Final workstation validation was completed successfully.
 ## Engineering Workflow
 
 Baseline Deployment → Recovery Checkpoint → Controlled Failure → Log Investigation → Root Cause Analysis → Corrective Action → Recovery Deployment → Post-Recovery Validation
+
+---
+
+## Sanitized Diagnostic Logs
+
+The following public-safe log excerpts preserve the key deployment events, return codes, timestamps, and troubleshooting evidence.
+
+| Log File | Purpose |
+|---|---|
+| [OSD Failure Log](logs/Build04-OSD-Failure-smsts-sanitized.log) | Documents the intentional failure, root cause, group execution abort, and final failure result. |
+| [OSD Recovery Log](logs/Build04-OSD-Recovery-smsts-sanitized.log) | Documents corrective deployment results, application group outcomes, and successful task sequence completion. |
+
+The published files contain selected original diagnostic entries with infrastructure identifiers redacted and unrelated or sensitive entries omitted. They are not complete diagnostic logs. The original logs are retained privately for technical reference.
 
 ---
 
@@ -239,6 +284,10 @@ Baseline Deployment → Recovery Checkpoint → Controlled Failure → Log Inves
 This project demonstrated the importance of establishing a known-good deployment baseline before introducing configuration changes.
 
 The investigation also reinforced the importance of identifying the original failed action rather than relying exclusively on the final task sequence error code.
+
+A successful Windows logon does not necessarily mean that the entire OSD task sequence completed successfully. The final task sequence result and the status of individual deployment actions must be reviewed independently.
+
+Similarly, application groups that are intentionally disabled or skipped because their conditions evaluate to false should not be recorded as successful installations.
 
 Preserving failure logs before recovery provides valuable evidence for root cause analysis, incident documentation, and comparison against successful deployments.
 
