@@ -1,0 +1,40 @@
+# DemarkoCloud | Golden Image Build 04 | Recovery deployment
+# SANITIZED EXCERPT — selected original CMTrace entries; not a complete diagnostic log.
+# Omitted: unrelated entries and infrastructure identifiers, policy/content data, credentials or token-related fields.
+# Bracketed REDACTED placeholders indicate substitutions. Original timestamps, components and result codes are preserved.
+# Cleanup messages are included for context; the final task sequence result is authoritative for deployment status.
+# Original source retained privately.
+# Note: Finance Applications was disabled; IT Applications was skipped because its condition evaluated false.
+#
+<![LOG[Booted from network (PXE)]LOG]!><time="15:38:49.740+480" date="12-25-2026" component="TSBootShell" context="" type="1" thread="1372" file="configpath.cpp:337">
+<![LOG[The command completed successfully.]LOG]!><time="15:38:51.234+480" date="12-25-2026" component="TSBootShell" context="" type="1" thread="1372" file="bootshell.cpp:1094">
+<![LOG[TSManager initialized environment for task sequence: deployment ID = '[REDACTED]', package ID = '[REDACTED]', Name = 'Windows 11 - Golden Image Build 04 - OSD Recovery']LOG]!><time="15:39:37.861+300" date="12-25-2026" component="TSManager" context="" type="1" thread="1244" file="tsmanager.cpp:1754">
+<![LOG[Successfully completed the action (Partition Disk 0 - UEFI) with the exit win32 code 0]LOG]!><time="15:40:01.827+300" date="12-25-2026" component="TSManager" context="" type="1" thread="1244" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Apply Operating System) with the exit win32 code 0]LOG]!><time="16:12:29.665+300" date="12-25-2026" component="TSManager" context="" type="1" thread="1244" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Apply Windows Settings) with the exit win32 code 0]LOG]!><time="16:12:30.434+300" date="12-25-2026" component="TSManager" context="" type="1" thread="1244" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Apply Network Settings) with the exit win32 code 0]LOG]!><time="16:12:30.843+300" date="12-25-2026" component="TSManager" context="" type="1" thread="1244" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Apply Device Drivers) with the exit win32 code 0]LOG]!><time="16:12:33.057+300" date="12-25-2026" component="TSManager" context="" type="1" thread="1244" file="instruction.cxx:848">
+<![LOG[The group (Install Operating System) has been successfully completed]LOG]!><time="16:12:33.214+300" date="12-25-2026" component="TSManager" context="" type="1" thread="1244" file="instruction.cxx:343">
+<![LOG[Successfully completed the action (Setup Windows and Configuration Manager) with the exit win32 code 0]LOG]!><time="16:13:38.851+300" date="12-25-2026" component="TSManager" context="" type="1" thread="1244" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Setup Windows and Configuration Manager) with the exit win32 code 0]LOG]!><time="16:44:27.318+300" date="12-25-2026" component="TSManager" context="" type="1" thread="4768" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Install Corporate Branding) with the exit win32 code 0]LOG]!><time="16:44:47.343+300" date="12-25-2026" component="TSManager" context="" type="1" thread="4768" file="instruction.cxx:848">
+<![LOG[The group (Setup Operating System) has been successfully completed]LOG]!><time="16:44:47.497+300" date="12-25-2026" component="TSManager" context="" type="1" thread="4768" file="instruction.cxx:343">
+<![LOG[CcmExec service is up and fully operational]LOG]!><time="16:44:56.303+300" date="12-25-2026" component="InstallApplication" context="" type="1" thread="6796" file="utils.cpp:5660">
+<![LOG[Successfully connected to Management Point [MANAGEMENT POINT REDACTED]]LOG]!><time="16:44:57.006+300" date="12-25-2026" component="InstallApplication" context="" type="1" thread="6796" file="utils.cpp:5705">
+<![LOG[Successfully completed the action (Install Corporate Applications) with the exit win32 code 0]LOG]!><time="16:45:43.126+300" date="12-25-2026" component="TSManager" context="" type="1" thread="4768" file="instruction.cxx:848">
+<![LOG[The group (Corporate Applications) has been successfully completed]LOG]!><time="16:45:43.323+300" date="12-25-2026" component="TSManager" context="" type="1" thread="4768" file="instruction.cxx:343">
+<![LOG[The group (Finance Applications) has been skipped because it is disabled]LOG]!><time="16:45:43.562+300" date="12-25-2026" component="TSManager" context="" type="1" thread="4768" file="instruction.cxx:68">
+<![LOG[The group (IT Applications) has been skipped because the condition is evaluated to be false]LOG]!><time="16:45:43.969+300" date="12-25-2026" component="TSManager" context="" type="1" thread="4768" file="instruction.cxx:120">
+<![LOG[The group (Application Deployment) has been successfully completed]LOG]!><time="16:45:44.068+300" date="12-25-2026" component="TSManager" context="" type="1" thread="4768" file="instruction.cxx:343">
+<![LOG[ReleaseRequest failed with error code 0x80004005]LOG]!><time="16:45:46.000+300" date="12-25-2026" component="TSManager" context="" type="3" thread="4768" file="tsmanagerutils.cpp:145">
+<![LOG[Task Sequence Manager could not release active TS request. code 80004005]LOG]!><time="16:45:46.000+300" date="12-25-2026" component="TSManager" context="" type="2" thread="4768" file="tsmanagerutils.cpp:175">
+<![LOG[Exiting with return code 0x00000000]LOG]!><time="16:45:47.399+300" date="12-25-2026" component="TSMBootstrap" context="" type="1" thread="1616" file="tsmbootstrap.cpp:1305">
+<![LOG[Task sequence completed 0x00000000]LOG]!><time="16:45:47.902+300" date="12-25-2026" component="OSDSetupHook" context="" type="1" thread="3756" file="basesetuphook.cpp:1634">
+<![LOG[CcmExec service is up and fully operational]LOG]!><time="16:45:48.269+300" date="12-25-2026" component="OSDSetupHook" context="" type="1" thread="3756" file="utils.cpp:5616">
+<![LOG[Successfully connected to Management Point [MANAGEMENT POINT REDACTED]]LOG]!><time="16:45:48.526+300" date="12-25-2026" component="OSDSetupHook" context="" type="1" thread="3756" file="utils.cpp:5705">
+<![LOG[Exiting SetClientProvisioningMode 0x00000000]LOG]!><time="16:46:27.546+300" date="12-25-2026" component="OSDSetupHook" context="" type="0" thread="3756" file="ProvisioningMode.cpp:160">
+<![LOG[Could not delete the file C:\WINDOWS\system32\OSDSETUPHOOK.EXE. Error code 5]LOG]!><time="16:46:27.647+300" date="12-25-2026" component="OSDSetupHook" context="" type="1" thread="3756" file="utils.cpp:1675">
+<![LOG[Marking the file C:\WINDOWS\system32\OSDSETUPHOOK.EXE for deletion on Reboot]LOG]!><time="16:46:27.647+300" date="12-25-2026" component="OSDSetupHook" context="" type="1" thread="3756" file="utils.cpp:1700">
+<![LOG[RegQueryValueExW is unsuccessful for Software\Microsoft\SMS\Task Sequence, SMSTSEndProgram]LOG]!><time="16:46:27.854+300" date="12-25-2026" component="OSDSetupHook" context="" type="2" thread="3756" file="utils.cpp:696">
+<![LOG[GetTsRegValue() is unsuccessful. 0x80070002.]LOG]!><time="16:46:27.854+300" date="12-25-2026" component="OSDSetupHook" context="" type="2" thread="3756" file="utils.cpp:727">
+<![LOG[Successfully finalized logs to SMS client log directory from C:\WINDOWS\CCM\Logs]LOG]!><time="16:46:27.860+300" date="12-25-2026" component="OSDSetupHook" context="" type="1" thread="3756" file="tslogging.cpp:1908">

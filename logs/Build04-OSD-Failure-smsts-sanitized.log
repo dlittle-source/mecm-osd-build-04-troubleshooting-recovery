@@ -1,0 +1,47 @@
+# DemarkoCloud | Golden Image Build 04 | Failure deployment
+# SANITIZED EXCERPT — selected original CMTrace entries; not a complete diagnostic log.
+# Omitted: unrelated entries and infrastructure identifiers, policy/content data, credentials or token-related fields.
+# Bracketed REDACTED placeholders indicate substitutions. Original timestamps, components and result codes are preserved.
+# Cleanup messages are included for context; the final task sequence result is authoritative for deployment status.
+# Original source retained privately.
+#
+<![LOG[Booted from network (PXE)]LOG]!><time="09:15:44.111+480" date="12-24-2026" component="TSBootShell" context="" type="1" thread="1360" file="configpath.cpp:337">
+<![LOG[The command completed successfully.]LOG]!><time="09:15:45.670+480" date="12-24-2026" component="TSBootShell" context="" type="1" thread="1360" file="bootshell.cpp:1094">
+<![LOG[TSManager initialized environment for task sequence: deployment ID = '[REDACTED]', package ID = '[REDACTED]', Name = 'Windows 11 - Golden Image Build 04 - OSD Recovery']LOG]!><time="09:18:04.010+300" date="12-24-2026" component="TSManager" context="" type="1" thread="616" file="tsmanager.cpp:1754">
+<![LOG[Successfully completed the action (Partition Disk 0 - UEFI) with the exit win32 code 0]LOG]!><time="09:18:21.552+300" date="12-24-2026" component="TSManager" context="" type="1" thread="616" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Apply Operating System) with the exit win32 code 0]LOG]!><time="09:48:56.218+300" date="12-24-2026" component="TSManager" context="" type="1" thread="616" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Apply Windows Settings) with the exit win32 code 0]LOG]!><time="09:48:56.962+300" date="12-24-2026" component="TSManager" context="" type="1" thread="616" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Apply Network Settings) with the exit win32 code 0]LOG]!><time="09:48:57.435+300" date="12-24-2026" component="TSManager" context="" type="1" thread="616" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Apply Device Drivers) with the exit win32 code 0]LOG]!><time="09:48:59.384+300" date="12-24-2026" component="TSManager" context="" type="1" thread="616" file="instruction.cxx:848">
+<![LOG[The group (Install Operating System) has been successfully completed]LOG]!><time="09:48:59.547+300" date="12-24-2026" component="TSManager" context="" type="1" thread="616" file="instruction.cxx:343">
+<![LOG[Successfully completed the action (Setup Windows and Configuration Manager) with the exit win32 code 0]LOG]!><time="09:49:53.973+300" date="12-24-2026" component="TSManager" context="" type="1" thread="616" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Setup Windows and Configuration Manager) with the exit win32 code 0]LOG]!><time="10:17:41.636+300" date="12-24-2026" component="TSManager" context="" type="1" thread="3900" file="instruction.cxx:848">
+<![LOG[Successfully completed the action (Install Corporate Branding) with the exit win32 code 0]LOG]!><time="10:18:08.520+300" date="12-24-2026" component="TSManager" context="" type="1" thread="3900" file="instruction.cxx:848">
+<![LOG[Start executing an instruction. Instruction name: 'Simulate OSD Failure'.  Pointer: 12. Type: 'SMS_TaskSequence_RunCommandLineAction'. Disabled: 0]LOG]!><time="10:18:08.701+300" date="12-24-2026" component="TSManager" context="" type="1" thread="3900" file="engine.cxx:914">
+<![LOG[Process completed with exit code 1]LOG]!><time="10:18:09.144+300" date="12-24-2026" component="InstallSoftware" context="" type="0" thread="6876" file="CommandLine.cpp:1162">
+<![LOG[Command line cmd.exe /c exit 1 returned 1]LOG]!><time="10:18:09.144+300" date="12-24-2026" component="InstallSoftware" context="" type="1" thread="6876" file="runcommandline.cpp:479">
+<![LOG[Process completed with exit code 1]LOG]!><time="10:18:09.152+300" date="12-24-2026" component="TSManager" context="" type="0" thread="3900" file="CommandLine.cpp:1162">
+<![LOG[Failed to run the action: Simulate OSD Failure. Error 1]LOG]!><time="10:18:09.152+300" date="12-24-2026" component="TSManager" context="" type="3" thread="3900" file="instruction.cxx:914">
+<![LOG[Set a global environment variable _SMSTSLastActionRetCode=1]LOG]!><time="10:18:09.359+300" date="12-24-2026" component="TSManager" context="" type="0" thread="3900" file="executionenv.cxx:637">
+<![LOG[Set a global environment variable _SMSTSLastActionName=Simulate OSD Failure]LOG]!><time="10:18:09.359+300" date="12-24-2026" component="TSManager" context="" type="0" thread="3900" file="executionenv.cxx:637">
+<![LOG[Set a global environment variable _SMSTSLastActionSucceeded=false]LOG]!><time="10:18:09.359+300" date="12-24-2026" component="TSManager" context="" type="0" thread="3900" file="executionenv.cxx:637">
+<![LOG[Let the parent group (Setup Operating System) decides whether to continue execution]LOG]!><time="10:18:09.368+300" date="12-24-2026" component="TSManager" context="" type="0" thread="3900" file="instruction.cxx:1022">
+<![LOG[The execution of the group (Setup Operating System) has failed and the execution has been aborted. An action failed. Error 0x80004004]LOG]!><time="10:18:09.368+300" date="12-24-2026" component="TSManager" context="" type="3" thread="3900" file="instruction.cxx:224">
+<![LOG[Failed to run the last action: Simulate OSD Failure. Result 1. Execution of task sequence failed.]LOG]!><time="10:18:09.368+300" date="12-24-2026" component="TSManager" context="" type="3" thread="3900" file="engine.cxx:1046">
+<![LOG[Task Sequence Engine failed! Code: enExecutionFail]LOG]!><time="10:33:10.806+300" date="12-24-2026" component="TSManager" context="" type="3" thread="3900" file="tsmanager.cpp:1317">
+<![LOG[Task sequence execution failed with error code 80004005]LOG]!><time="10:33:10.809+300" date="12-24-2026" component="TSManager" context="" type="3" thread="3900" file="tsmanager.cpp:1354">
+<![LOG[CcmExec service is up and fully operational]LOG]!><time="10:33:11.111+300" date="12-24-2026" component="TSManager" context="" type="1" thread="3900" file="utils.cpp:5616">
+<![LOG[Successfully connected to Management Point [MANAGEMENT POINT REDACTED]]LOG]!><time="10:33:11.181+300" date="12-24-2026" component="TSManager" context="" type="1" thread="3900" file="utils.cpp:5705">
+<![LOG[Exiting SetClientProvisioningMode 0x00000000]LOG]!><time="10:33:14.993+300" date="12-24-2026" component="TSManager" context="" type="0" thread="3900" file="ProvisioningMode.cpp:160">
+<![LOG[ReleaseRequest failed with error code 0x87d00317]LOG]!><time="10:34:37.076+300" date="12-24-2026" component="TSManager" context="" type="3" thread="3900" file="tsmanagerutils.cpp:145">
+<![LOG[Task Sequence Manager could not release active TS request. code 87D00317]LOG]!><time="10:34:37.076+300" date="12-24-2026" component="TSManager" context="" type="2" thread="3900" file="tsmanagerutils.cpp:175">
+<![LOG[Exiting with return code 0x80004005]LOG]!><time="10:34:37.439+300" date="12-24-2026" component="TSMBootstrap" context="" type="1" thread="3492" file="tsmbootstrap.cpp:1305">
+<![LOG[Task sequence completed 0x80004005]LOG]!><time="10:34:38.109+300" date="12-24-2026" component="OSDSetupHook" context="" type="1" thread="4056" file="basesetuphook.cpp:1634">
+<![LOG[CcmExec service is up and fully operational]LOG]!><time="10:34:38.971+300" date="12-24-2026" component="OSDSetupHook" context="" type="1" thread="4056" file="utils.cpp:5616">
+<![LOG[Successfully connected to Management Point [MANAGEMENT POINT REDACTED]]LOG]!><time="10:34:39.188+300" date="12-24-2026" component="OSDSetupHook" context="" type="1" thread="4056" file="utils.cpp:5705">
+<![LOG[Exiting SetClientProvisioningMode 0x00000000]LOG]!><time="10:34:43.696+300" date="12-24-2026" component="OSDSetupHook" context="" type="0" thread="4056" file="ProvisioningMode.cpp:160">
+<![LOG[Could not delete the file C:\WINDOWS\system32\OSDSETUPHOOK.EXE. Error code 5]LOG]!><time="10:34:43.798+300" date="12-24-2026" component="OSDSetupHook" context="" type="1" thread="4056" file="utils.cpp:1675">
+<![LOG[Marking the file C:\WINDOWS\system32\OSDSETUPHOOK.EXE for deletion on Reboot]LOG]!><time="10:34:43.798+300" date="12-24-2026" component="OSDSetupHook" context="" type="1" thread="4056" file="utils.cpp:1700">
+<![LOG[GetTsRegValue() is unsuccessful. 0x80070002.]LOG]!><time="10:34:44.160+300" date="12-24-2026" component="OSDSetupHook" context="" type="2" thread="4056" file="utils.cpp:727">
+<![LOG[End program: ]LOG]!><time="10:34:44.160+300" date="12-24-2026" component="OSDSetupHook" context="" type="1" thread="4056" file="basesetuphook.cpp:1683">
+<![LOG[Successfully finalized logs to SMS client log directory from C:\WINDOWS\CCM\Logs]LOG]!><time="10:34:44.160+300" date="12-24-2026" component="OSDSetupHook" context="" type="1" thread="4056" file="tslogging.cpp:1908">
