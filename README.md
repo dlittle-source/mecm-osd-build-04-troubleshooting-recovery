@@ -309,7 +309,7 @@ Demarko Little is a Microsoft Systems Engineer with over 20 years of experience 
 
 Technical areas of focus include Windows Server, Active Directory, Microsoft Configuration Manager, enterprise endpoint management, hybrid identity, security compliance, and infrastructure troubleshooting.
 
-**Portfolio:** https://demarkocloud.com
+**Portfolio:** https://demarkocloud-site.pages.dev/
 
 **GitHub:** https://github.com/dlittle-source
 
